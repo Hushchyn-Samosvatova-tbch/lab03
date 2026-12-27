@@ -1,0 +1,39 @@
+# docker compose up --build  ->  http://localhost:8000
+services:
+  chain:
+    build: { context: ., dockerfile: Dockerfile.chain }
+    command: npx hardhat node --hostname 0.0.0.0
+    ports: ["8545:8545"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8545',{method:'POST',headers:{'content-type':'application/json'},body:'{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\"}'}).then(()=>process.exit(0),()=>process.exit(1))"]
+      interval: 3s
+      retries: 30
+  deploy:
+    build: { context: ., dockerfile: Dockerfile.chain }
+    command: npx hardhat run scripts/deploy-app.ts --network localhost
+    environment:
+      LOCAL_RPC_URL: http://chain:8545
+      ORACLE_SIGNER_PRIVATE_KEY: "0x255b0c96233ae74bbadedbd89f2d60cf3732cf059d5d2ff42fc0253ae76a9fea" # відомий ДЕМО-ключ, лише для локального ланцюга
+    volumes: ["./deployments:/app/deployments", "./ml/artifacts:/app/ml/artifacts:ro"]
+    depends_on: { chain: { condition: service_healthy } }
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: delayshield, POSTGRES_PASSWORD: delayshield, POSTGRES_DB: delayshield }
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "delayshield"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      RPC_URL: http://chain:8545
+      PUBLIC_RPC_URL: http://127.0.0.1:8545
+      DATABASE_URL: postgresql://delayshield:delayshield@postgres:5432/delayshield
+      ORACLE_SIGNER_PRIVATE_KEY: "0x255b0c96233ae74bbadedbd89f2d60cf3732cf059d5d2ff42fc0253ae76a9fea"
+    volumes: ["./deployments:/app/deployments:ro", "./ml/artifacts:/app/ml/artifacts:ro", "store:/app/offchain-store"]
+    depends_on:
+      deploy: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+volumes: { pg: {}, store: {} }

@@ -1,0 +1,27 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+  "owner": "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+  "arbiter": "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+  "oracleSigner": "0xE84F0582Ced44B32d7603422A23b3074C12bc69b",
+  "EscrowVault": "0x5737Da46C3C381a002e57906b90eaCA417435659",
+  "TrustRegistry": "0x6a1279965a2c83e7e3E675b58De95742f2Bc8676",
+  "OrderManager": "0xe5b36f244ac558B0715FA5370240736846E02E0C",
+  "constructorArgs": {
+    "EscrowVault": [
+      "0xe5b36f244ac558B0715FA5370240736846E02E0C"
+    ],
+    "TrustRegistry": [
+      "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+      "0xe5b36f244ac558B0715FA5370240736846E02E0C"
+    ],
+    "OrderManager": [
+      "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+      "0xE84F0582Ced44B32d7603422A23b3074C12bc69b",
+      "0xD70E5f9bc3b135c9Fa96b8765461Ac8Cc16437e1",
+      "0x5737Da46C3C381a002e57906b90eaCA417435659",
+      "0x6a1279965a2c83e7e3E675b58De95742f2Bc8676"
+    ]
+  }
+}

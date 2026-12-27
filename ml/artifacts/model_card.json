@@ -1,0 +1,103 @@
+{
+  "name": "DelayShield XGBoost (risk classifier + delivery-time regressor)",
+  "modelHash": "0x4d5589da582f1a45c178a64a012386843e97c997dbf391029175d4513b660c94",
+  "seed": 42,
+  "data": {
+    "source": "DataCo Smart Supply Chain (CC BY 4.0), DOI 10.17632/8gx2fvg2k6.3",
+    "unit": "order",
+    "splits": {
+      "train": 43701,
+      "test": 9435,
+      "valid": 9112,
+      "gap": 649
+    },
+    "period": [
+      "2015-01-01 00:00:00",
+      "2018-01-31 23:38:00"
+    ],
+    "cleaning": "прибрано скасовані та шахрайські замовлення (Delivery Status = Shipping canceled)",
+    "split": "хронологічний 70/15/15 за замовленнями, проміжок 6 діб"
+  },
+  "features": [
+    "payment_type",
+    "shipping_mode",
+    "market",
+    "order_region",
+    "order_country",
+    "customer_segment",
+    "category_name",
+    "department_name",
+    "scheduled_days",
+    "n_items",
+    "total_quantity",
+    "sales_total",
+    "mean_discount_rate",
+    "max_unit_price",
+    "order_month",
+    "order_dow",
+    "order_hour"
+  ],
+  "hyperparameters": {
+    "classifier": {
+      "subsample": 1.0,
+      "reg_lambda": 10.0,
+      "n_estimators": 200,
+      "min_child_weight": 10,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    },
+    "regressor": {
+      "subsample": 1.0,
+      "reg_lambda": 1.0,
+      "n_estimators": 100,
+      "min_child_weight": 10,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    }
+  },
+  "calibration": "isotonic (valid)",
+  "threshold": 0.4750000000000001,
+  "test_metrics": {
+    "roc_auc": 0.7755825968176121,
+    "pr_auc": 0.8460594556123561,
+    "f1": 0.7146396639017559,
+    "macro_f1": 0.7191639959229235,
+    "precision": 0.8606642449403218,
+    "recall": 0.6109780806778412,
+    "accuracy": 0.7192368839427663,
+    "brier": 0.1764676570892334,
+    "ece": 0.01167559539927608,
+    "mae": 0.966397762298584,
+    "rmse": 1.2639928112459378,
+    "r2": 0.3891359567642212,
+    "mae_delay": 0.5994321306516917,
+    "threshold": 0.4750000000000001,
+    "fit_s": 0.44042980001540855,
+    "predict_ms": 9.105610000551678,
+    "size_kb": 339.25,
+    "roc_auc_ci": [
+      0.7662040144413531,
+      0.7845856458798612
+    ],
+    "mae_ci": [
+      0.9493291214108467,
+      0.9833726808428764
+    ]
+  },
+  "intended_use": "Оцінка ризику затримки під час оформлення замовлення; визначає премію й депозит.",
+  "not_for": "Автоматичні рішення про людей; маршрути та ринки поза набором; доведення вини перевізника.",
+  "limitations": [
+    "Дані 2015-2018 із ознаками синтетичності",
+    "З жовтня 2017 р. у даних 1 позиція й 1 одиниця на замовлення; test припадає на цей період",
+    "Регіони в наборі йдуть блоками в часі, тому географія train і test різна",
+    "Час доставки в даних - цілі доби, тому затримка кратна 24 год",
+    "Найсильніша ознака - режим доставки; решта сигналу слабкі",
+    "Калібрування виконане на valid і потребує моніторингу дрейфу"
+  ],
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.5.0"
+  }
+}

@@ -1,0 +1,8 @@
+**/node_modules
+ml/data
+offchain-store
+.env
+.git
+artifacts
+cache
+frontend/dist

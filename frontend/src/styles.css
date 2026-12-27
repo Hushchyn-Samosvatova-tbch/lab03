@@ -1,0 +1,41 @@
+:root{--bg:#f2f5f4;--panel:#fff;--ink:#14222b;--muted:#5a6b74;--line:#cfd9d9;--route:#17607d;--late:#b45f06;--ok:#2e7d5b;--bad:#a83232;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10191e;--panel:#18242b;--ink:#e6eef0;--muted:#97abb3;--line:#31424b;--route:#6cbddb;--late:#f0a548;--ok:#6fc59c;--bad:#ee8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--panel);border-bottom:3px solid var(--route)}
+header h1{margin:0;font-size:20px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 24px;border-bottom:1px solid var(--line)}
+main{max-width:1080px;margin:0 auto;padding:20px 24px 120px}
+button{font:inherit;border:1px solid var(--route);background:transparent;color:var(--route);border-radius:4px;padding:6px 14px;cursor:pointer}
+button.primary{background:var(--route);color:var(--panel)}
+button.tab{border-color:transparent;color:var(--muted)}
+button.tab.on{border-color:var(--route);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--late);outline-offset:2px}
+input,select{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+label{display:block;font-size:13px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+@media (max-width:800px){.split{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.row input,.row select{width:auto}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.late{color:var(--late)}
+code{font-size:12px;word-break:break-all}
+.risk{font-size:48px;font-weight:600;line-height:1}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--late)}
+/* маршрут замовлення: пункти на лінії */
+.route{display:flex;list-style:none;margin:12px 0;padding:0}
+.route li{flex:1;position:relative;padding-top:22px;font-size:12px;text-align:center;color:var(--muted)}
+.route li::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:var(--line)}
+.route li:first-child::before{left:50%}.route li:last-child::before{right:50%}
+.route li::after{content:"";position:absolute;top:1px;left:calc(50% - 8px);width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--line)}
+.route li.done{color:var(--ink)}.route li.done::before{background:var(--route)}.route li.done::after{border-color:var(--route);background:var(--route)}
+.route li.now{font-weight:600}.route li.now::after{background:var(--panel);border-color:var(--late)}
+.toasts{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100% - 32px));display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--route);border-radius:4px;padding:10px 12px;font-size:13px}
+.toast.ok{border-left-color:var(--ok);color:var(--ink)}.toast.bad{border-left-color:var(--bad);color:var(--ink)}

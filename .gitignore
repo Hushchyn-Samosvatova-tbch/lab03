@@ -1,0 +1,32 @@
+# Node / Hardhat
+node_modules/
+/artifacts/
+cache/
+types/
+typechain-types/
+coverage/
+coverage.json
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+ml/data/raw/*.csv
+ml/data/processed/
+oracle/models/*.joblib
+offchain-store/
+
+.env
+*.pem
+.DS_Store
+.idea/
+.vscode/
+deployments/localhost.json
+deployments/hardhatMainnet.json
+
+frontend/dist/
+deployments/app.json
+deployments/abi/
+ml/reports/.cache*

@@ -1,0 +1,54 @@
+{
+  "label": "after",
+  "gas": {
+    "deploy EscrowVault": 770475,
+    "deploy TrustRegistry": 1051033,
+    "deploy OrderManager": 3977771,
+    "registerCarrier": 70461,
+    "createOrder (перше замовлення клієнта)": 308651,
+    "acceptOrder": 92397,
+    "fundOrder": 77417,
+    "confirmHandover": 52872,
+    "markDelivered": 35008,
+    "confirmReceipt (зі штрафом)": 157973,
+    "withdraw (перевізник)": 32367,
+    "withdraw (замовник)": 32367,
+    "createOrder (наступне замовлення)": 274463,
+    "confirmReceipt (вчасно)": 112296,
+    "cancelOrder (Accepted)": 67548,
+    "cancelOrder (Open)": 30277,
+    "cancelExpired (Funded)": 74592,
+    "openDispute": 53718,
+    "resolveDispute": 91896,
+    "finalizeByTimeout (Delivered)": 88344,
+    "setParams": 65401,
+    "setOracleSigner": 30698,
+    "setArbiter": 30743,
+    "pause": 46857,
+    "unpause": 24994
+  },
+  "mainScenario": [
+    "createOrder (перше замовлення клієнта)",
+    "acceptOrder",
+    "fundOrder",
+    "confirmHandover",
+    "markDelivered",
+    "confirmReceipt (зі штрафом)",
+    "withdraw (перевізник)",
+    "withdraw (замовник)"
+  ],
+  "total": 789052,
+  "ethUsd": 3000,
+  "costs": [
+    {
+      "gwei": 2,
+      "eth": 0.001578104,
+      "usd": 4.734312
+    },
+    {
+      "gwei": 30,
+      "eth": 0.02367156,
+      "usd": 71.01468
+    }
+  ]
+}
