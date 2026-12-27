@@ -191,5 +191,3 @@ RPC_URL=
 DEPLOYMENT_FILE=deployments/app.json
 CONFIRMATIONS=2
 ```
-
-Для цієї версії проєкту потрібне нове розгортання контрактів, оскільки в `TrustRegistry` додано `registerModel`. Адреси контрактів із ЛР 2 не використовуються.
